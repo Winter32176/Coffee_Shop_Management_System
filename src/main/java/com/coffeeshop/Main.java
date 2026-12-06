@@ -7,6 +7,9 @@ import com.coffeeshop.coffee.factory.HotCoffeeFactory;
 import com.coffeeshop.ingredient.MilkDecorator;
 import com.coffeeshop.ingredient.MilkType;
 import com.coffeeshop.ingredient.SugarDecorator;
+import com.coffeeshop.notification.AccountingObserver;
+import com.coffeeshop.notification.KitchenObserver;
+import com.coffeeshop.notification.OrderPublisher;
 import com.coffeeshop.order.Order;
 import com.coffeeshop.order.OrderService;
 import com.coffeeshop.order.factory.DineInOrderFactory;
@@ -26,6 +29,17 @@ class Main {
         Order order = orderFactory.createOrder();
         OrderHistory history = new OrderHistory(order);
 
+        OrderPublisher publisher = new OrderPublisher();
+
+        publisher.subscribe(new KitchenObserver());
+        publisher.subscribe(new AccountingObserver());
+
+        publisher.subscribe(order1 ->
+                System.out.println(
+                        "[Logger] Order " + order1.getId()
+                                + " changed to " + order1.getStatus()
+                )
+        );
 // Initial order
         order.addItem(coffeeFactory.createEspresso());
 

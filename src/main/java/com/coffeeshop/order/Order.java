@@ -15,6 +15,8 @@ public abstract class Order{
 
     private OrderStatus status = OrderStatus.CREATED;
 
+    private BigDecimal finalPrice;
+
     public UUID getId() {
         return id;
     }
@@ -29,6 +31,15 @@ public abstract class Order{
 
     public List<Coffee> getItems() {
         return List.copyOf(items);
+    }
+
+
+    public BigDecimal getFinalPrice() {
+        return finalPrice;
+    }
+
+    public void setFinalPrice(BigDecimal finalPrice) {
+        this.finalPrice = finalPrice;
     }
 
     public OrderMemento save() {
