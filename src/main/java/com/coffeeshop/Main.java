@@ -13,6 +13,7 @@ import com.coffeeshop.printer.*;
 
 import java.util.List;
 import java.util.Random;
+import java.util.function.UnaryOperator;
 
 public class Main {
 
@@ -41,12 +42,22 @@ public class Main {
         history.save();
 
         // 4. Decorator
-        Coffee coffee = order.getItems().get(0);
+        // Espresso
+        decorate(order, history, 0,
+                coffee -> new MilkDecorator(coffee, MilkType.OAT));
 
-        coffee = new MilkDecorator(coffee, MilkType.OAT);
-        coffee = new SugarDecorator(coffee, 2);
+        decorate(order, history, 0,
+                coffee -> new SugarDecorator(coffee, 2));
 
-        order.replaceItem(0, coffee);
+        // Latte
+        decorate(order, history, 1,
+                coffee -> new MilkDecorator(coffee, MilkType.SOY));
+
+        decorate(order, history, 1,
+                coffee -> new SugarDecorator(coffee, 2));
+
+        decorate(order, history, 1,
+                coffee -> new SugarDecorator(coffee, 2));
 
         // Simulate changing the order
         System.out.println("\n------------ Before change ------------");
@@ -55,13 +66,14 @@ public class Main {
         printListOfItems(order);
 
         System.out.println("\n----------------- Changing Order ----------------------");
-        for (int i = 0; i < random.nextInt(5); i++) {
+        int r=random.nextInt(1,5);
+        for (int i = 0; i < r; i++) {
             if (random.nextBoolean()) {
-                System.out.println("[History] Undo " + order.getItems().getLast());
+                System.out.println("[History] Undo "); //+ order.getItems().getLast());
                 history.undo();
 
                 if (random.nextBoolean()) {
-                    System.out.println("[History] Redo " + order.getItems().getLast());
+                    System.out.println("[History] Redo " );//+ order.getItems().getLast());
                     history.redo();
                 }
             }
@@ -95,23 +107,47 @@ public class Main {
                 new PrinterAdapter(new LegacyPrinter());
 
         // 8. Chain of Responsibility
-        OrderHandler pipeline = new ValidationHandler()
-                    .setNext(new PricingHandler(strategy))
-                    .setNext(new PaymentHandler(publisher, random))
-                    .setNext(new CompletionHandler(printer));
+        OrderHandler pipeline = new ValidationHandler();
 
-        // Execute pipeline
+        pipeline
+                .setNext(new PricingHandler(strategy))
+                .setNext(new PaymentHandler(publisher, random))
+                .setNext(new CompletionHandler(printer));
+
         pipeline.handle(order);
 
         System.out.println(
                 "Final order status: " + order.getStatus()
         );
     }
+    private static void decorate(
+            Order order,
+            OrderHistory history,
+            int index,
+            UnaryOperator<Coffee> decorator
+    ) {
+        Coffee current = order.getItems().get(index);
+        Coffee updated = decorator.apply(current);
+
+        history.save();
+
+        order.replaceItem(index, updated);
+    }
 
     private static void printListOfItems(Order order) {
-        for (var item: order.getItems()) {
-            System.out.print(order.getItems().indexOf(item)+1 + ") ");
-            System.out.println(item);
+
+        List<Coffee> items = order.getItems();
+
+        for (int i = 0; i < items.size(); i++) {
+
+            Coffee item = items.get(i);
+
+            System.out.printf(
+                    "%d) %s | Total: %.2f EUR%n",
+                    i + 1,
+                    item.getDescription(),
+                    item.getPrice()
+            );
         }
     }
 }
