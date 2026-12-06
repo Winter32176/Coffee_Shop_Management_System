@@ -6,6 +6,6 @@ public interface Espresso extends Coffee {
     }
     @Override
     default String getDescription() {
-        return Coffee.super.getDescription() + "> with pressure" + getPressure() + " > Espresso";
+        return Coffee.super.getDescription() + "> with pressure " + getPressure()+ "bar" + " > Espresso";
     }
 }

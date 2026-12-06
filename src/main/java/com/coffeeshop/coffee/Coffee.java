@@ -11,6 +11,6 @@ public interface Coffee {
     }
 
     default String getDescription() {
-        return getName() + " | " + "with water temperature" + getWaterTemp() + getPrice() + " EUR";
+        return getName() + " | " + "with water temperature " + getWaterTemp() + " and price " + getPrice() + " EUR";
     }
 }

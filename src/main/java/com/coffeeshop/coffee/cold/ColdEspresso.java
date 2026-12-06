@@ -12,12 +12,12 @@ public class ColdEspresso implements Espresso {
 
     @Override
     public String getName() {
-        return "";
+        return "Cold Espresso";
     }
 
     @Override
     public BigDecimal getPrice() {
-        return null;
+        return BigDecimal.valueOf(1.45);
     }
 
     @Override

@@ -6,6 +6,6 @@ public interface Latte extends Coffee {
     }
     @Override
     default String getDescription() {
-        return Coffee.super.getDescription() + "> with amount of milk" + getMilkAmount() + " > Latte";
+        return Coffee.super.getDescription() + "> with amount of milk " + getMilkAmount() + " > Latte";
     }
 }
