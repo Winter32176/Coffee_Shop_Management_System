@@ -12,7 +12,7 @@ The application generates orders automatically without requiring any user input.
 
 ### Run 1 — Successful Hot Coffee Order
 
-\<details> \<summary>View console output\</summary>
+\<details> \<summary> View console output\</summary>
 
 ```text
 > Task :com.coffeeshop.Main.main()
